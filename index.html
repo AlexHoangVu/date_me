@@ -1,0 +1,939 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Date night with me? 🌷</title>
+    <style>
+      :root {
+        --peach: #ffe3d1;
+        --peach2: #ffd0b8;
+        --pink: #ff9eb5;
+        --pink-deep: #ff7a9c;
+        --cream: #fff8f0;
+        --brown: #6b4a3f;
+        --sage: #b7cfa5;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+        background: linear-gradient(
+          160deg,
+          var(--peach) 0%,
+          var(--peach2) 45%,
+          var(--pink) 100%
+        );
+        overflow-x: hidden;
+        color: var(--brown);
+      }
+
+      .stage {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 16px;
+      }
+
+      .card {
+        position: relative;
+        z-index: 5;
+        max-width: 560px;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(6px);
+        border-radius: 32px;
+        padding: 48px 36px 40px;
+        text-align: center;
+        box-shadow:
+          0 20px 50px rgba(255, 122, 156, 0.25),
+          0 2px 0 rgba(255, 255, 255, 0.8) inset;
+        border: 2px solid rgba(255, 255, 255, 0.9);
+        animation: floatUp 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+      }
+
+      @keyframes floatUp {
+        from {
+          opacity: 0;
+          transform: translateY(40px) scale(0.94);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .icon-row {
+        font-size: 22px;
+        margin-bottom: 4px;
+      }
+
+      .mascot {
+        font-size: 60px;
+        display: inline-block;
+        animation: sway 2.8s ease-in-out infinite;
+        margin-bottom: 6px;
+      }
+      @keyframes sway {
+        0%,
+        100% {
+          transform: rotate(0deg) translateY(0);
+        }
+        25% {
+          transform: rotate(-6deg) translateY(-4px);
+        }
+        75% {
+          transform: rotate(6deg) translateY(-4px);
+        }
+      }
+
+      h1 {
+        font-size: clamp(26px, 5.8vw, 36px);
+        margin: 6px 0 4px;
+        color: var(--pink-deep);
+        letter-spacing: 0.3px;
+        text-wrap: balance;
+        line-height: 1.35;
+      }
+
+      .subtitle {
+        font-size: 16.5px;
+        color: #8a6a5e;
+        margin: 10px 0 26px;
+        line-height: 1.6;
+        text-wrap: balance;
+      }
+
+      .message-box {
+        background: var(--cream);
+        border-radius: 20px;
+        padding: 22px 24px;
+        text-align: left;
+        font-size: 15.5px;
+        line-height: 1.75;
+        color: #6b4a3f;
+        border: 1.5px dashed var(--pink);
+        margin-bottom: 26px;
+      }
+      .message-box p {
+        margin: 0 0 14px;
+        text-wrap: pretty;
+        overflow-wrap: break-word;
+        word-break: keep-all;
+      }
+      .message-box p:last-child {
+        margin-bottom: 0;
+      }
+
+      .plan-details {
+        display: grid;
+        gap: 10px;
+        margin-bottom: 26px;
+        text-align: left;
+      }
+      .plan-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: #fff;
+        border-radius: 16px;
+        padding: 12px 16px;
+        border: 1.5px solid #f3ded4;
+        font-size: 14.5px;
+      }
+      .plan-item .emoji {
+        font-size: 20px;
+        flex-shrink: 0;
+      }
+      .plan-item .label {
+        color: #a98879;
+        font-size: 12.5px;
+        display: block;
+        margin-bottom: 1px;
+      }
+      .plan-item .value {
+        color: var(--brown);
+        font-weight: 600;
+      }
+
+      .heart-row {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin: 4px 0 22px;
+        font-size: 20px;
+      }
+      .heart-row span {
+        animation: pulse 1.6s ease-in-out infinite;
+      }
+      .heart-row span:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .heart-row span:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.25);
+        }
+      }
+
+      .choice-row {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        position: relative;
+        min-height: 170px;
+        padding-top: 4px;
+      }
+      .choice-btn {
+        border: none;
+        padding: 14px 30px;
+        border-radius: 999px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition:
+          transform 0.15s ease,
+          box-shadow 0.15s ease;
+        letter-spacing: 0.3px;
+        position: relative;
+      }
+      .choice-yes {
+        background: linear-gradient(135deg, var(--pink-deep), #ff5f87);
+        color: #fff;
+        box-shadow: 0 10px 20px rgba(255, 95, 135, 0.35);
+        z-index: 2;
+      }
+      .choice-yes:hover {
+        transform: translateY(-3px) scale(1.03);
+        box-shadow: 0 14px 26px rgba(255, 95, 135, 0.45);
+      }
+      .choice-no {
+        background: #fff;
+        color: var(--brown);
+        border: 2px solid #d8c3ba;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+        z-index: 1;
+        transform: scale(1);
+      }
+      .choice-no.roaming {
+        position: absolute;
+        transition:
+          left 0.22s ease,
+          top 0.22s ease,
+          transform 0.22s ease,
+          opacity 0.22s ease,
+          font-size 0.22s ease,
+          padding 0.22s ease;
+      }
+      .choice-no:hover {
+        background: #faf5f2;
+      }
+      .choice-btn:active {
+        transform: translateY(0) scale(0.97);
+      }
+
+      /* Trái tim tỏa ra khi hover nút Có */
+      .heart-burst {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        pointer-events: none;
+        font-size: 16px;
+        opacity: 0;
+        z-index: 1;
+      }
+      .heart-burst.pop {
+        animation: heartPop 0.8s ease-out forwards;
+      }
+      @keyframes heartPop {
+        0% {
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(0.4) translate(0, 0);
+        }
+        100% {
+          opacity: 0;
+          transform: translate(-50%, -50%) scale(1.1)
+            translate(var(--dx), var(--dy));
+        }
+      }
+
+      .footnote {
+        margin-top: 18px;
+        font-size: 12.5px;
+        color: #a98879;
+      }
+
+      /* Hoa rơi nền */
+      .petal {
+        position: fixed;
+        top: -40px;
+        font-size: 20px;
+        pointer-events: none;
+        animation: fall linear infinite;
+        z-index: 2;
+      }
+      @keyframes fall {
+        to {
+          transform: translateY(110vh) rotate(360deg);
+        }
+      }
+
+      /* Confetti khi bấm nút Có */
+      .confetti {
+        position: fixed;
+        width: 8px;
+        height: 8px;
+        top: -10px;
+        z-index: 120;
+        pointer-events: none;
+        border-radius: 2px;
+      }
+      @keyframes confettiFall {
+        0% {
+          transform: translateY(0) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(100vh) rotate(600deg);
+          opacity: 0;
+        }
+      }
+
+      /* Popup chọn giờ + hoạt động */
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255, 158, 181, 0.35);
+        backdrop-filter: blur(4px);
+        z-index: 100;
+        padding: 20px;
+      }
+      .modal-overlay.show {
+        display: flex;
+        animation: fadeIn 0.3s ease;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      .modal-card {
+        background: #fff;
+        border-radius: 26px;
+        padding: 34px 28px 28px;
+        max-width: 400px;
+        width: 100%;
+        max-height: 92vh;
+        overflow-y: auto;
+        text-align: left;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+        animation: popIn 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+      }
+      @keyframes popIn {
+        from {
+          transform: scale(0.75);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+      .modal-card p.modal-msg {
+        font-size: 15.5px;
+        color: #6b4a3f;
+        line-height: 1.6;
+        text-align: center;
+        margin: 0 0 18px;
+      }
+      .date-pill {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: var(--cream);
+        border: 1.5px dashed var(--pink);
+        border-radius: 14px;
+        padding: 10px 14px;
+        margin-bottom: 20px;
+        font-size: 14.5px;
+        font-weight: 700;
+        color: var(--brown);
+      }
+      .field-label {
+        display: block;
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--pink-deep);
+        margin-bottom: 6px;
+      }
+      .field-input {
+        width: 100%;
+        padding: 11px 14px;
+        border-radius: 14px;
+        border: 1.5px solid #e8d5cc;
+        background: var(--cream);
+        font-size: 14.5px;
+        color: var(--brown);
+        font-family: inherit;
+        margin-bottom: 18px;
+        transition: border-color 0.15s ease;
+      }
+      .field-input:focus {
+        outline: none;
+        border-color: var(--pink);
+      }
+      .field-input.invalid {
+        border-color: #ff5f87;
+      }
+
+      .place-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 20px;
+      }
+      .place-chip {
+        border: 1.5px solid #e8d5cc;
+        background: var(--cream);
+        color: var(--brown);
+        padding: 8px 14px;
+        border-radius: 999px;
+        font-size: 13.5px;
+        font-family: inherit;
+        cursor: pointer;
+        transition:
+          transform 0.12s ease,
+          background 0.15s ease,
+          border-color 0.15s ease,
+          color 0.15s ease;
+      }
+      .place-chip:hover {
+        transform: translateY(-1px);
+        border-color: var(--pink);
+      }
+      .place-chip.selected {
+        background: linear-gradient(135deg, var(--pink-deep), #ff5f87);
+        border-color: transparent;
+        color: #fff;
+        box-shadow: 0 6px 14px rgba(255, 95, 135, 0.35);
+      }
+      .place-chip:active {
+        transform: translateY(0) scale(0.96);
+      }
+
+      /* Nhánh chọn món khi chọn "Đi ăn" */
+      .sub-options {
+        background: var(--cream);
+        border: 1.5px dashed var(--pink);
+        border-radius: 16px;
+        padding: 14px 14px 2px;
+        margin: -6px 0 20px;
+      }
+      .sub-options[hidden] {
+        display: none;
+      }
+      .sub-options.reveal {
+        animation: revealIn 0.35s ease both;
+      }
+      @keyframes revealIn {
+        from {
+          opacity: 0;
+          transform: translateY(-8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .sub-options .place-chips {
+        margin-bottom: 12px;
+      }
+      .sub-options .place-chip {
+        background: #fff;
+      }
+      .sub-options .place-chip.selected {
+        background: linear-gradient(135deg, var(--pink-deep), #ff5f87);
+      }
+
+      .modal-confirm-btn {
+        width: 100%;
+        background: linear-gradient(135deg, var(--pink-deep), #ff5f87);
+        color: #fff;
+        border: none;
+        padding: 13px 0;
+        border-radius: 999px;
+        font-size: 15.5px;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 10px 20px rgba(255, 95, 135, 0.35);
+        transition:
+          transform 0.15s ease,
+          box-shadow 0.15s ease;
+      }
+      .modal-confirm-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 26px rgba(255, 95, 135, 0.45);
+      }
+      .modal-confirm-btn:active {
+        transform: translateY(0) scale(0.98);
+      }
+      .modal-confirmed {
+        text-align: center;
+        font-size: 14.5px;
+        color: var(--pink-deep);
+        font-weight: 600;
+        margin: 14px 0 0;
+        display: none;
+      }
+      .modal-confirmed.show {
+        display: block;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <div class="card">
+        <div class="icon-row">🌷✨🌷</div>
+        <div class="mascot">🧸</div>
+        <h1>Thảo xinh nhấtttt ơi, đi chơi với anh nhé? 🌷</h1>
+        <p class="subtitle">
+          Anh có một kế hoạch nhỏ cho Chủ nhật này, và rất rất mong có em đi
+          cùng ✨
+        </p>
+
+        <div class="message-box" id="messageBox">
+          <p>Thảo xinh nhấtttt đáng iu nhấtttt ơi,</p>
+          <p>
+            Anh muốn được đi chơi một buổi thật vui cùng em, chỉ hai đứa mình
+            thôi.
+          </p>
+          <p>
+            Ngày thì mình chọn sẵn rồi, còn giờ giấc và mình đi đâu, làm gì thì
+            nghe em toàn bộ.
+          </p>
+          <p>Em đồng ý nhaaaa? 💛</p>
+        </div>
+
+        <div class="plan-details">
+          <div class="plan-item">
+            <span class="emoji">📅</span>
+            <div>
+              <span class="label">Ngày hẹn</span>
+              <span class="value">Chủ nhật, 13/12/2026</span>
+            </div>
+          </div>
+          <div class="plan-item">
+            <span class="emoji">🕒</span>
+            <div>
+              <span class="label">Giờ giấc</span>
+              <span class="value">Chỉ cần em chọn thui nà</span>
+            </div>
+          </div>
+          <div class="plan-item">
+            <span class="emoji">📍</span>
+            <div>
+              <span class="label">Hoạt động</span>
+              <span class="value"
+                >Em muốn buổi tối của chúng mình sẽ thế nào ạ? 😊</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="heart-row">
+          <span>💛</span><span>🌷</span><span>💛</span>
+        </div>
+
+        <div class="choice-row" id="choiceRow">
+          <button class="choice-btn choice-yes" id="yesBtn">Có 💖</button>
+          <button class="choice-btn choice-no" id="noBtn">Từ chối 😅</button>
+        </div>
+
+        <p class="footnote">được làm với ❤️ dành riêng cho em</p>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal-card">
+        <p class="modal-msg">
+          🌷 Yay! Vậy là mình hẹn nhau rồi nhé. Em hãy chọn giờ và những hoạt
+          động em muốn nhaaaa.
+        </p>
+
+        <div class="date-pill">📅 Chủ nhật, 13/12/2026</div>
+
+        <form id="dateForm">
+          <input
+            type="hidden"
+            name="_subject"
+            value="Thảo đã nhận lời hẹn ngày 13/12/2026"
+          />
+          <input type="hidden" name="Ngày hẹn" value="Chủ nhật, 13/12/2026" />
+
+          <label class="field-label" for="timeInput"
+            >Em muốn gặp lúc mấy giờ?</label
+          >
+          <input
+            type="time"
+            id="timeInput"
+            name="Giờ hẹn"
+            class="field-input"
+          />
+
+          <label class="field-label"
+            >Em thích đi đâu nà? (chọn 1 hoặc nhiều)</label
+          >
+          <div class="place-chips" id="placeChips">
+            <button type="button" class="place-chip" data-value="Đi ăn">
+              🍽️ Đi ăn
+            </button>
+            <button type="button" class="place-chip" data-value="Đi cà phê">
+              ☕ Đi cà phê
+            </button>
+            <button type="button" class="place-chip" data-value="Đi dạo">
+              🚶 Đi dạo
+            </button>
+            <button type="button" class="place-chip" data-value="Đi ngó đồ">
+              🛍️ Đi ngó đồ
+            </button>
+            <button type="button" class="place-chip" data-value="Đi ăn">
+              Xem một bộ phim
+            </button>
+            <button type="button" class="place-chip" data-value="Đi ăn">
+              Làm em bất ngờ đi?
+            </button>
+          </div>
+          <input type="hidden" id="placeInput" name="Hoạt động mong muốn" />
+
+          <div class="sub-options" id="dinnerOptions" hidden>
+            <label class="field-label"
+              >Em muốn ăn kiểu nào? (chọn 1 hoặc nhiều)</label
+            >
+            <div class="place-chips" id="cuisineChips">
+              <button type="button" class="place-chip" data-value="Nhật">
+                🍣 Nhật
+              </button>
+              <button type="button" class="place-chip" data-value="Hàn">
+                🥘 Hàn
+              </button>
+              <button type="button" class="place-chip" data-value="Âu">
+                🍝 Âu
+              </button>
+              <button type="button" class="place-chip" data-value="Thái">
+                🌶️ Thái
+              </button>
+              <button type="button" class="place-chip" data-value="Lẩu">
+                🍲 Lẩu
+              </button>
+              <button type="button" class="place-chip" data-value="Nướng">
+                🥩 Nướng
+              </button>
+            </div>
+          </div>
+          <input type="hidden" id="cuisineInput" name="Kiểu món ăn" />
+
+          <button type="button" class="modal-confirm-btn" id="confirmBtn">
+            Xác nhận
+          </button>
+        </form>
+        <p class="modal-confirmed" id="modalConfirmed"></p>
+      </div>
+    </div>
+
+    <script>
+      const choiceRow = document.getElementById("choiceRow");
+      const yesBtn = document.getElementById("yesBtn");
+      const noBtn = document.getElementById("noBtn");
+      const modalOverlay = document.getElementById("modalOverlay");
+      const timeInput = document.getElementById("timeInput");
+      const confirmBtn = document.getElementById("confirmBtn");
+      const modalConfirmed = document.getElementById("modalConfirmed");
+      const placeChips = document.getElementById("placeChips");
+      const placeInput = document.getElementById("placeInput");
+      const dinnerOptions = document.getElementById("dinnerOptions");
+      const cuisineChips = document.getElementById("cuisineChips");
+      const cuisineInput = document.getElementById("cuisineInput");
+
+      // Chip chọn nhiều: bấm để chọn, bấm lại để bỏ chọn, giá trị gộp vào ô ẩn
+      function wireChips(container, selectedSet, hiddenInput, onChange) {
+        container.querySelectorAll(".place-chip").forEach((chip) => {
+          chip.addEventListener("click", () => {
+            const value = chip.getAttribute("data-value");
+            if (selectedSet.has(value)) {
+              selectedSet.delete(value);
+              chip.classList.remove("selected");
+            } else {
+              selectedSet.add(value);
+              chip.classList.add("selected");
+            }
+            hiddenInput.value = Array.from(selectedSet).join(", ");
+            if (onChange) onChange(value, selectedSet.has(value));
+          });
+        });
+      }
+
+      const selectedPlaces = new Set();
+      const selectedCuisines = new Set();
+
+      // Chọn "Đi ăn" thì hiện nhánh chọn món; bỏ chọn thì ẩn và xóa lựa chọn món
+      wireChips(placeChips, selectedPlaces, placeInput, (value, isOn) => {
+        if (value !== "Đi ăn") return;
+        if (isOn) {
+          dinnerOptions.hidden = false;
+          dinnerOptions.classList.remove("reveal");
+          void dinnerOptions.offsetWidth; // chạy lại animation
+          dinnerOptions.classList.add("reveal");
+          // Trên màn hình nhỏ, nhánh này nằm dưới vùng nhìn thấy: cuộn tới cho dễ thấy
+          setTimeout(() => {
+            dinnerOptions.scrollIntoView({
+              behavior: "smooth",
+              block: "nearest",
+            });
+          }, 60);
+        } else {
+          dinnerOptions.hidden = true;
+          selectedCuisines.clear();
+          cuisineInput.value = "";
+          cuisineChips
+            .querySelectorAll(".place-chip.selected")
+            .forEach((c) => c.classList.remove("selected"));
+        }
+      });
+      wireChips(cuisineChips, selectedCuisines, cuisineInput);
+
+      timeInput.addEventListener("input", () =>
+        timeInput.classList.remove("invalid"),
+      );
+
+      // Hoa rơi nền
+      const petals = ["🌷", "🌸", "💮", "✨"];
+      for (let i = 0; i < 18; i++) {
+        const p = document.createElement("div");
+        p.className = "petal";
+        p.textContent = petals[Math.floor(Math.random() * petals.length)];
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.animationDuration = 6 + Math.random() * 6 + "s";
+        p.style.animationDelay = Math.random() * 6 + "s";
+        p.style.fontSize = 14 + Math.random() * 14 + "px";
+        document.body.appendChild(p);
+      }
+
+      const colors = ["#ff9eb5", "#ffd0b8", "#b7cfa5", "#ffe3d1", "#ff5f87"];
+
+      yesBtn.addEventListener("click", () => {
+        for (let i = 0; i < 40; i++) {
+          const c = document.createElement("div");
+          c.className = "confetti";
+          c.style.left = Math.random() * 100 + "vw";
+          c.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+          c.style.animation = `confettiFall ${1.5 + Math.random() * 1.5}s ease-in forwards`;
+          c.style.animationDelay = Math.random() * 0.3 + "s";
+          document.body.appendChild(c);
+          setTimeout(() => c.remove(), 3500);
+        }
+        modalOverlay.classList.add("show");
+        modalConfirmed.classList.remove("show");
+      });
+
+      // Hiệu ứng trái tim tỏa ra khi hover nút "Có"
+      const hearts = ["💖", "💕", "💗", "💓", "❤️"];
+      yesBtn.addEventListener("mouseenter", () => {
+        const count = 8;
+        for (let i = 0; i < count; i++) {
+          const h = document.createElement("span");
+          h.className = "heart-burst";
+          h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+          const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+          const dist = 40 + Math.random() * 30;
+          h.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+          h.style.setProperty("--dy", Math.sin(angle) * dist + "px");
+          yesBtn.appendChild(h);
+          requestAnimationFrame(() => h.classList.add("pop"));
+          setTimeout(() => h.remove(), 850);
+        }
+      });
+
+      // Nút "Từ chối" tinh nghịch: mỗi lần chuột/ngón tay đến gần, nút vừa
+      // né sang vị trí ngẫu nhiên khác trong khung chứa, vừa thu nhỏ dần lại
+      // một chút — càng cố bấm càng nhỏ và càng khó trúng, không click được.
+      const DODGE_RADIUS = 70;
+      const MIN_SCALE = 0.45; // kích thước nhỏ nhất, vẫn đọc được chữ
+      const SHRINK_STEP = 0.9; // mỗi lần né, còn lại 90% kích thước trước đó
+      const RECOVER_DELAY = 1600; // ms không bị quấy thì bắt đầu lớn lại
+      const RECOVER_STEP = 1.15;
+
+      // Chữ trên nút đổi dần sau mỗi lần bị rê tới; tới câu cuối thì giữ nguyên
+      const NO_LABELS = [
+        "Thật chứ?",
+        "Đừng mà",
+        "Năn nỉ em đó",
+        "Pleaseee",
+        "Ai cho",
+        "Hông cho bấm",
+      ];
+      const LABEL_COOLDOWN = 350; // ms: một lần rê tới chỉ tính một bước, dù chuột bắn nhiều sự kiện
+      let labelIndex = -1;
+      let lastLabelChange = 0;
+
+      function advanceNoLabel() {
+        const now = Date.now();
+        if (now - lastLabelChange < LABEL_COOLDOWN) return;
+        lastLabelChange = now;
+        if (labelIndex < NO_LABELS.length - 1) {
+          labelIndex += 1;
+          noBtn.textContent = NO_LABELS[labelIndex];
+        }
+      }
+
+      let noScale = 1;
+      let recoverTimer = null;
+
+      function scheduleRecover() {
+        clearTimeout(recoverTimer);
+        recoverTimer = setTimeout(() => {
+          if (noScale < 1) {
+            noScale = Math.min(1, noScale * RECOVER_STEP);
+            noBtn.style.transform = `scale(${noScale})`;
+          }
+        }, RECOVER_DELAY);
+      }
+
+      function dodgeNoButton() {
+        advanceNoLabel(); // đổi chữ trước để đo đúng kích thước nút mới
+
+        // Thu nhỏ thêm một nấc mỗi lần né, không nhỏ hơn mức tối thiểu
+        noScale = Math.max(MIN_SCALE, noScale * SHRINK_STEP);
+
+        // Nút thu nhỏ quanh tâm của nó, nên tính vị trí theo kích thước gốc (chưa
+        // scale) rồi bù phần co lại, để phần nhìn thấy luôn nằm gọn trong khung.
+        const W = noBtn.offsetWidth;
+        const H = noBtn.offsetHeight;
+        const padX = (W * (1 - noScale)) / 2;
+        const padY = (H * (1 - noScale)) / 2;
+        const minLeft = -padX;
+        const maxLeft = Math.max(minLeft, choiceRow.clientWidth - W + padX);
+        const minTop = -padY;
+        const maxTop = Math.max(minTop, choiceRow.clientHeight - H + padY);
+
+        const randomLeft = minLeft + Math.random() * (maxLeft - minLeft);
+        const randomTop = minTop + Math.random() * (maxTop - minTop);
+
+        if (!noBtn.classList.contains("roaming")) {
+          noBtn.classList.add("roaming");
+        }
+        noBtn.style.left = randomLeft + "px";
+        noBtn.style.top = randomTop + "px";
+        noBtn.style.transform = `scale(${noScale})`;
+
+        scheduleRecover();
+      }
+
+      function distanceToNoBtn(x, y) {
+        const rect = noBtn.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        return Math.hypot(x - cx, y - cy);
+      }
+
+      choiceRow.addEventListener("mousemove", (e) => {
+        if (distanceToNoBtn(e.clientX, e.clientY) < DODGE_RADIUS) {
+          dodgeNoButton();
+        }
+      });
+
+      choiceRow.addEventListener(
+        "touchstart",
+        (e) => {
+          const t = e.touches[0];
+          if (t && distanceToNoBtn(t.clientX, t.clientY) < DODGE_RADIUS) {
+            dodgeNoButton();
+          }
+        },
+        { passive: true },
+      );
+
+      choiceRow.addEventListener(
+        "touchmove",
+        (e) => {
+          const t = e.touches[0];
+          if (t && distanceToNoBtn(t.clientX, t.clientY) < DODGE_RADIUS) {
+            dodgeNoButton();
+          }
+        },
+        { passive: true },
+      );
+
+      // Gửi xác nhận (giờ hẹn + hoạt động + kiểu món ăn) qua Formspree
+      const FORM_ENDPOINT = "https://formspree.io/f/mrpzydyw";
+
+      function showResult(text) {
+        modalConfirmed.textContent = text;
+        modalConfirmed.classList.add("show");
+      }
+
+      confirmBtn.addEventListener("click", () => {
+        if (!timeInput.value) {
+          timeInput.classList.add("invalid");
+          timeInput.focus();
+          return;
+        }
+
+        confirmBtn.disabled = true;
+        confirmBtn.textContent = "Đang gửi...";
+        confirmBtn.style.opacity = "0.6";
+        confirmBtn.style.cursor = "default";
+        modalConfirmed.classList.remove("show");
+
+        fetch(FORM_ENDPOINT, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: new FormData(document.getElementById("dateForm")),
+        })
+          .then((res) => {
+            if (!res.ok) throw new Error("send failed");
+            confirmBtn.textContent = "Đã gửi ✓";
+            showResult("Chốtttt nhaaaa 💖");
+          })
+          .catch(() => {
+            // Gửi chưa được: cho phép bấm lại thay vì báo thành công giả
+            confirmBtn.disabled = false;
+            confirmBtn.textContent = "Xác nhận";
+            confirmBtn.style.opacity = "";
+            confirmBtn.style.cursor = "";
+            showResult(
+              "Chưa gửi được rồi, bạn bấm Xác nhận thêm lần nữa nhé 🥺",
+            );
+          });
+      });
+    </script>
+  </body>
+</html>
